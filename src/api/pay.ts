@@ -3,6 +3,7 @@ import {
     AccountResponse, AccountsResponse,
     AddFundsParams, AddFundsResponse,
     ApiResponse,
+    BalanceResponse,
     CreateAccountParams,
     CurrenciesResponse,
     FavoriteResponse,
@@ -14,6 +15,11 @@ import {
 } from './types';
 
 export const PayService = {
+    getBalance: async (): Promise<BalanceResponse> => {
+        const response = await payClient.get('/balance');
+        return response.data;
+    },
+
     createAccount: async (params: CreateAccountParams): Promise<AccountResponse> => {
         const response = await payClient.post('/account', params);
         return response.data;

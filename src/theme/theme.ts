@@ -1,3 +1,4 @@
+import { Platform } from 'react-native';
 import { moderateScale } from 'react-native-size-matters';
 
 const colors = {
@@ -39,6 +40,21 @@ const theme = {
         xl: moderateScale(20),
         xxl: moderateScale(24),
         xxxl: moderateScale(28),
+    },
+    fonts: {
+        main: Platform.select({
+            ios: 'System', // San Francisco
+            android: 'Roboto',
+            default: 'sans-serif',
+        }),
+    },
+    borderRadius: {
+        none: 0,
+        sm: moderateScale(4),
+        md: moderateScale(8),
+        lg: moderateScale(12),
+        xl: moderateScale(16),
+        round: moderateScale(1000), // For pill shapes
     },
 };
 

@@ -3,6 +3,11 @@ import { ActivityIndicator, View } from 'react-native';
 import { SessionProvider, useSession } from '../src/ctx';
 import ThemeProvider from '../src/theme/ThemeContext';
 
+let StorybookUIRoot: React.ComponentType | null = null;
+if (process.env.STORYBOOK_ENABLED === 'true') {
+    StorybookUIRoot = require('../.rnstorybook').default;
+}
+
 function RootLayoutNav() {
     const { session, isLoading } = useSession();
     const segments = useSegments();
@@ -38,6 +43,10 @@ function RootLayoutNav() {
 }
 
 export default function RootLayout() {
+    if (StorybookUIRoot) {
+        return <StorybookUIRoot />;
+    }
+
     return (
         <ThemeProvider>
             <SessionProvider>

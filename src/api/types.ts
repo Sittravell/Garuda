@@ -115,6 +115,10 @@ export interface TransferParams {
     currency: string;
 }
 
+export interface BalanceResponse extends ApiResponse {
+    total_balance: string;
+}
+
 export interface AccountResponse extends Account, ApiResponse { }
 
 export interface AccountsResponse extends ApiResponse {

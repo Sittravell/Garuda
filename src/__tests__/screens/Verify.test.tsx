@@ -4,12 +4,10 @@ import React from 'react';
 import VerifyScreen from '../../../app/verify';
 import { useVerify } from '../../../src/hooks/useVerify';
 
-// Mock hook
 jest.mock('../../../src/hooks/useVerify', () => ({
     useVerify: jest.fn(),
 }));
 
-// Mock expo-router
 jest.mock('expo-router', () => {
     const router = {
         push: jest.fn(),
@@ -47,7 +45,7 @@ describe('Verify Screen', () => {
     it('renders correctly with phone from params', () => {
         const { getAllByPlaceholderText, getByText, queryByPlaceholderText } = render(<VerifyScreen />);
         expect(getAllByPlaceholderText('-')).toHaveLength(6);
-        expect(queryByPlaceholderText('Phone Number')).toBeNull(); // Should be gone
+        expect(queryByPlaceholderText('Phone Number')).toBeNull();
         expect(getByText('Verify')).toBeTruthy();
     });
 

@@ -6,6 +6,7 @@ import {
     AddFundsParams,
     AddFundsResponse,
     ApiResponse,
+    BalanceResponse,
     CreateAccountParams,
     CurrenciesResponse,
     FavoriteResponse,
@@ -140,6 +141,17 @@ describe('PayService', () => {
 
             const result = await PayService.transfer(params);
             expect(payClient.post).toHaveBeenCalledWith('/transfer', params);
+            expect(result).toEqual(response);
+        });
+    });
+
+    describe('Balance', () => {
+        it('getBalance', async () => {
+            const response: BalanceResponse = { status: 'success', total_balance: '100.00' };
+            (payClient.get as jest.Mock).mockResolvedValue({ data: response });
+
+            const result = await PayService.getBalance();
+            expect(payClient.get).toHaveBeenCalledWith('/balance');
             expect(result).toEqual(response);
         });
     });
