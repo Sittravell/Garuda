@@ -40,7 +40,6 @@ export interface TransferResponse extends ApiResponse {
 export interface RegisterParams {
     name: string;
     phone: string;
-    code: string;
 }
 
 export interface LoginParams {

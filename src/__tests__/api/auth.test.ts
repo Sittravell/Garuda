@@ -16,7 +16,7 @@ describe('AuthService', () => {
 
     describe('register', () => {
         it('should call /register with correct params and return data', async () => {
-            const mockParams: RegisterParams = { name: 'Test User', phone: '1234567890', code: '111111' };
+            const mockParams: RegisterParams = { name: 'John', phone: '1234567890' };
             const mockResponse: AuthResponse = {
                 status: 'success',
                 token: 'abc',

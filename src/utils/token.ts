@@ -8,13 +8,13 @@ declare global {
     }
 }
 
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as SecureStore from 'expo-secure-store';
 
 const TOKEN_KEY = 'auth_token';
 
 export const getToken = async (): Promise<string | null> => {
     try {
-        return await AsyncStorage.getItem(TOKEN_KEY);
+        return await SecureStore.getItemAsync(TOKEN_KEY);
     } catch (e) {
         console.error('Failed to get token', e);
         return null;
@@ -23,7 +23,7 @@ export const getToken = async (): Promise<string | null> => {
 
 export const setToken = async (token: string): Promise<void> => {
     try {
-        await AsyncStorage.setItem(TOKEN_KEY, token);
+        await SecureStore.setItemAsync(TOKEN_KEY, token);
     } catch (e) {
         console.error('Failed to set token', e);
     }
@@ -31,7 +31,7 @@ export const setToken = async (token: string): Promise<void> => {
 
 export const removeToken = async (): Promise<void> => {
     try {
-        await AsyncStorage.removeItem(TOKEN_KEY);
+        await SecureStore.deleteItemAsync(TOKEN_KEY);
     } catch (e) {
         console.error('Failed to remove token', e);
     }
