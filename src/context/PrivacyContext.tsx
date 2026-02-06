@@ -3,11 +3,13 @@ import React, { createContext, PropsWithChildren, useContext, useState } from 'r
 type PrivacyContextType = {
     isBalanceVisible: boolean;
     toggleBalanceVisibility: () => void;
+    hideIfPrivacy: (value: string | number) => string | number;
 };
 
 const PrivacyContext = createContext<PrivacyContextType>({
     isBalanceVisible: true,
     toggleBalanceVisibility: () => { },
+    hideIfPrivacy: (value) => value,
 });
 
 export function usePrivacy() {
@@ -25,11 +27,16 @@ export function PrivacyProvider({ children }: PropsWithChildren) {
         setIsBalanceVisible((prev) => !prev);
     };
 
+    const hideIfPrivacy = (value: string | number) => {
+        return isBalanceVisible ? value : '******';
+    };
+
     return (
         <PrivacyContext.Provider
             value={{
                 isBalanceVisible,
                 toggleBalanceVisibility,
+                hideIfPrivacy,
             }}
         >
             {children}

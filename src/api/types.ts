@@ -72,6 +72,12 @@ export interface Transaction {
     updated_at: string;
     direction: string;
     signed_amount: string;
+    sender_name: string;
+    sender_id: number;
+    sender_account_name: string;
+    recipient_name: string;
+    recipient_id: number;
+    recipient_account_name: string;
 }
 
 export interface Currency {
@@ -99,7 +105,6 @@ export interface Favorite {
 
 export interface CreateAccountParams {
     name: string;
-    is_main: boolean;
 }
 
 export interface AddFundsParams {
@@ -130,7 +135,13 @@ export interface TransactionResponse extends ApiResponse {
 }
 
 export interface TransactionsResponse extends ApiResponse {
-    transactions: Transaction[];
+    data: Transaction[];
+    current_page: number;
+    last_page: number;
+    per_page: number;
+    total: number;
+    next_page_url: string | null;
+    prev_page_url: string | null;
 }
 
 export interface CurrenciesResponse extends ApiResponse {

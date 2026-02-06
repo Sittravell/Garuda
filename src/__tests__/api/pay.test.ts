@@ -32,7 +32,7 @@ describe('PayService', () => {
 
     describe('Accounts', () => {
         it('createAccount', async () => {
-            const params: CreateAccountParams = { name: 'Main', is_main: true };
+            const params: CreateAccountParams = { name: 'Main' };
             const response: AccountResponse = {
                 status: 'success',
                 id: 1,
@@ -133,7 +133,13 @@ describe('PayService', () => {
                     created_at: '2023-01-01',
                     updated_at: '2023-01-01',
                     direction: 'out',
-                    signed_amount: '-50'
+                    signed_amount: '-50',
+                    sender_name: 'John Doe',
+                    sender_id: 1,
+                    sender_account_name: 'Main Account',
+                    recipient_name: 'Jane Smith',
+                    recipient_id: 2,
+                    recipient_account_name: 'Secondary Account'
                 },
                 conversion: { input_amount: 50, input_currency: 'USD', converted_amount_usd: 50 }
             };
@@ -159,7 +165,16 @@ describe('PayService', () => {
     describe('Transactions', () => {
         it('getTransactions', async () => {
             const params: GetTransactionsParams = { account_id: 1 };
-            const response: TransactionsResponse = { status: 'success', transactions: [] };
+            const response: TransactionsResponse = {
+                status: 'success',
+                data: [],
+                current_page: 1,
+                last_page: 1,
+                per_page: 20,
+                total: 0,
+                next_page_url: null,
+                prev_page_url: null
+            };
             (payClient.get as jest.Mock).mockResolvedValue({ data: response });
 
             const result = await PayService.getTransactions(params);
@@ -180,7 +195,13 @@ describe('PayService', () => {
                     created_at: '2023-01-01',
                     updated_at: '2023-01-01',
                     direction: 'in',
-                    signed_amount: '+100'
+                    signed_amount: '+100',
+                    sender_name: 'Jane Smith',
+                    sender_id: 2,
+                    sender_account_name: 'Secondary Account',
+                    recipient_name: 'John Doe',
+                    recipient_id: 1,
+                    recipient_account_name: 'Main Account'
                 }
             };
             (payClient.post as jest.Mock).mockResolvedValue({ data: response });

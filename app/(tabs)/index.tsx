@@ -1,9 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
 import React, { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { Button } from '../../src/components/Button/Button';
-import { IconButton } from '../../src/components/IconButton/IconButton';
-import { Typography } from '../../src/components/Typography/Typography';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Button } from '../../src/components/ui/Button/Button';
+import { IconButton } from '../../src/components/ui/IconButton/IconButton';
+import { Typography } from '../../src/components/ui/Typography/Typography';
 import { usePrivacy } from '../../src/context/PrivacyContext';
 import { useAccounts } from '../../src/data/account/useAccounts';
 import { useBalance } from '../../src/data/account/useBalance';
@@ -12,7 +13,7 @@ import useTheme from '../../src/hooks/useTheme';
 
 export default function HomeScreen() {
   const theme = useTheme();
-  const { isBalanceVisible, toggleBalanceVisibility } = usePrivacy();
+  const { isBalanceVisible, toggleBalanceVisibility, hideIfPrivacy } = usePrivacy();
 
   const { data: user, refetch: refetchUser } = useAuthUser();
   const { data: balanceData, refetch: refetchBalance } = useBalance();
@@ -37,7 +38,6 @@ export default function HomeScreen() {
   return (
     <View style={[styles.container, { backgroundColor: theme.colors.white }]}>
       <View style={styles.headerContainer}>
-        {/* Header Section */}
         <View style={styles.header}>
           <Typography variant="xxl" bold style={styles.greeting}>
             Hello, {user?.name || 'User'}
@@ -49,7 +49,7 @@ export default function HomeScreen() {
                 Total Balance
               </Typography>
               <Typography variant="xxl" bold>
-                {isBalanceVisible ? `$${balance}` : '******'}
+                {hideIfPrivacy(`$${balance}`)}
               </Typography>
             </View>
             <IconButton
@@ -66,14 +66,14 @@ export default function HomeScreen() {
       <View style={[styles.bottomSheet, { backgroundColor: theme.colors.white, borderColor: theme.colors.neutral10 || '#E0E0E0' }]}>
         <View style={styles.actionButtonsContainer}>
           <Button
-            title="Add"
+            title="Add Fund"
             icon="add"
             variant="rounded"
             style={styles.actionButton}
             onPress={() => { }}
           />
           <Button
-            title="Send"
+            title="Send Fund"
             icon="paper-plane"
             variant="rounded"
             style={styles.actionButton}
@@ -85,7 +85,11 @@ export default function HomeScreen() {
           {accounts.length > 0 ? (
             <View style={styles.accountsGrid}>
               {accounts.map((account) => (
-                <View key={account.id} style={[styles.accountCard, { borderColor: theme.colors.neutral50 || '#E0E0E0' }]}>
+                <TouchableOpacity
+                  key={account.id}
+                  style={[styles.accountCard, { borderColor: theme.colors.neutral50 || '#E0E0E0' }]}
+                  onPress={() => router.push(`/account/${account.id}`)}
+                >
                   <View style={styles.accountIcon}>
                     <Ionicons name="wallet-outline" size={24} color={theme.colors.primary} />
                   </View>
@@ -93,15 +97,36 @@ export default function HomeScreen() {
                     {account.name}
                   </Typography>
                   <Typography variant="lg" bold style={{ marginTop: 4 }}>
-                    {isBalanceVisible ? `$${account.balance}` : '******'}
+                    {hideIfPrivacy(`$${account.balance}`)}
                   </Typography>
-                </View>
+                </TouchableOpacity>
               ))}
+
+              <TouchableOpacity
+                style={[styles.accountCard, { borderColor: theme.colors.neutral50 || '#E0E0E0', borderStyle: 'dashed', justifyContent: 'center', alignItems: 'center' }]}
+                onPress={() => router.push('/account/create')}
+              >
+                <View style={[styles.accountIcon, { alignItems: 'center', marginBottom: 0 }]}>
+                  <Ionicons name="add-circle-outline" size={32} color={theme.colors.primary} />
+                </View>
+                <Typography variant="body" bold style={{ marginTop: 8, color: theme.colors.primary }}>
+                  Add Account
+                </Typography>
+              </TouchableOpacity>
             </View>
           ) : (
-            <Typography variant="body" align="center" color="neutral50" style={{ marginTop: 20 }}>
-              No accounts found
-            </Typography>
+            <View style={{ alignItems: 'center', marginTop: 20 }}>
+              <Typography variant="body" align="center" color="neutral50" style={{ marginBottom: 16 }}>
+                No accounts found
+              </Typography>
+              <Button
+                title="Add Account"
+                icon="add"
+                variant="rounded"
+                style={{ minWidth: 160 }}
+                onPress={() => router.push('/account/create')}
+              />
+            </View>
           )}
         </View>
       </View>
@@ -140,7 +165,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     padding: 24,
     alignItems: 'center',
-    // Shadow for bottom sheet look
+
     shadowColor: "#000",
     shadowOffset: {
       width: 0,

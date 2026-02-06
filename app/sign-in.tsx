@@ -5,7 +5,7 @@ import { Controller, useForm } from 'react-hook-form';
 import { ActivityIndicator, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { useLogin } from '../src/hooks/useLogin';
 import useTheme from '../src/hooks/useTheme';
-import { LoginFormData, loginSchema } from '../src/utils/schemas';
+import { LoginFormData, loginSchema } from '../src/schemas/loginSchema';
 
 export default function LoginScreen() {
     const { handleLogin, loading, error: serverError } = useLogin();

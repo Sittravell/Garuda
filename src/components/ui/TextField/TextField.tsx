@@ -1,13 +1,15 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { StyleSheet, TextInput, TextInputProps, View, ViewStyle } from 'react-native';
-import useTheme from '../../hooks/useTheme';
+import useTheme from '../../../hooks/useTheme';
+import { Typography } from '../Typography/Typography';
 
 export interface TextFieldProps extends TextInputProps {
     leftIcon?: keyof typeof Ionicons.glyphMap;
     rightIcon?: keyof typeof Ionicons.glyphMap;
     onRightIconPress?: () => void;
     error?: string;
+    helperText?: string;
     containerStyle?: ViewStyle;
 }
 
@@ -59,6 +61,17 @@ export function TextField({
                     />
                 )}
             </View>
+            {
+                (error || props.helperText) && (
+                    <Typography
+                        variant="xs"
+                        color={error ? 'error' : 'neutral50'}
+                        style={{ marginTop: 4, marginLeft: 4 }}
+                    >
+                        {error || props.helperText}
+                    </Typography>
+                )
+            }
         </View >
     );
 }

@@ -6,7 +6,7 @@ import { ActivityIndicator, StyleSheet, Text, TextInput, TouchableOpacity, View 
 import { useCodeInput } from '../src/hooks/useCodeInput';
 import useTheme from '../src/hooks/useTheme';
 import { useVerify } from '../src/hooks/useVerify';
-import { VerifyFormData, verifySchema } from '../src/utils/schemas';
+import { VerifyFormData, verifySchema } from '../src/schemas/verifySchema';
 
 export default function VerifyScreen() {
     const { handleVerify, loading, error: serverError } = useVerify();

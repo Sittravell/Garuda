@@ -2,7 +2,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { Image, ImageSource } from 'expo-image';
 import React from 'react';
 import { StyleSheet, View, ViewStyle } from 'react-native';
-import useTheme from '../../hooks/useTheme';
+import useTheme from '../../../hooks/useTheme';
+import { Typography } from '../Typography/Typography';
 
 interface AvatarProps {
     source?: ImageSource | string;
@@ -11,7 +12,7 @@ interface AvatarProps {
     placeholderIcon?: keyof typeof Ionicons.glyphMap;
 }
 
-export function Avatar({ source, size = 50, style, placeholderIcon = 'person' }: AvatarProps) {
+export function Avatar({ source, size = 50, style, placeholderIcon = 'person', initials }: AvatarProps & { initials?: string }) {
     const theme = useTheme();
     const borderRadius = size / 2;
 
@@ -28,6 +29,12 @@ export function Avatar({ source, size = 50, style, placeholderIcon = 'person' }:
                     contentFit="cover"
                     transition={200}
                 />
+            ) : initials ? (
+                <View>
+                    <Typography variant="lg" bold color="neutral50">
+                        {initials.toUpperCase().slice(0, 1)}
+                    </Typography>
+                </View>
             ) : (
                 <Ionicons name={placeholderIcon} size={size * 0.5} color={theme.colors.neutral50 || '#999'} />
             )}
