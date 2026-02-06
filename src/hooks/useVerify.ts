@@ -1,24 +1,22 @@
-import { useState } from 'react';
-import { AuthService } from '../api/auth';
 import { useSession } from '../ctx';
+import { useVerifyMutation } from '../data/auth/useVerifyMutation';
 
 export function useVerify() {
     const { signIn } = useSession();
-    const [loading, setLoading] = useState(false);
-    const [error, setError] = useState<string | null>(null);
+    const mutation = useVerifyMutation();
 
     const handleVerify = async (phone: string, code: string) => {
-        setLoading(true);
-        setError(null);
         try {
-            const response = await AuthService.verify({ phone, code });
+            const response = await mutation.mutateAsync({ phone, code });
             signIn(response.token);
         } catch (e: any) {
-            setError(e.response.data.message || 'Verification failed');
-        } finally {
-            setLoading(false);
+            console.error(e);
         }
     };
 
-    return { loading, error, handleVerify };
+    return {
+        loading: mutation.isPending,
+        error: mutation.error?.message || null,
+        handleVerify
+    };
 }

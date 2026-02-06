@@ -38,7 +38,7 @@ export default function LoginScreen() {
                         value={value}
                         onBlur={onBlur}
                         onChangeText={onChange}
-                        style={[styles.input, { borderColor: errors.phone ? theme.colors.error : (theme.colors.neutral40 || '#ccc') }]}
+                        style={[styles.input, { borderColor: errors.phone ? theme.colors.error : (theme.colors.neutral50 || '#ccc') }]}
                         keyboardType="phone-pad"
                     />
                 )}

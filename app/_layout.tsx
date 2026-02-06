@@ -3,6 +3,7 @@ import { ActivityIndicator, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { PrivacyProvider } from '../src/context/PrivacyContext';
 import { SessionProvider, useSession } from '../src/ctx';
+import { QueryProvider } from '../src/providers/QueryProvider';
 import ThemeProvider from '../src/theme/ThemeContext';
 
 let StorybookUIRoot: React.ComponentType | null = null;
@@ -52,11 +53,13 @@ export default function RootLayout() {
     return (
         <GestureHandlerRootView style={{ flex: 1 }}>
             <ThemeProvider>
-                <SessionProvider>
-                    <PrivacyProvider>
-                        <RootLayoutNav />
-                    </PrivacyProvider>
-                </SessionProvider>
+                <QueryProvider>
+                    <SessionProvider>
+                        <PrivacyProvider>
+                            <RootLayoutNav />
+                        </PrivacyProvider>
+                    </SessionProvider>
+                </QueryProvider>
             </ThemeProvider>
         </GestureHandlerRootView>
     );

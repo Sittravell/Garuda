@@ -1,45 +1,38 @@
 import { Ionicons } from '@expo/vector-icons';
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { AuthService } from '../../src/api/auth';
-import { PayService } from '../../src/api/pay';
-import { Account, User } from '../../src/api/types';
 import { Button } from '../../src/components/Button/Button';
 import { IconButton } from '../../src/components/IconButton/IconButton';
 import { Typography } from '../../src/components/Typography/Typography';
 import { usePrivacy } from '../../src/context/PrivacyContext';
+import { useAccounts } from '../../src/data/account/useAccounts';
+import { useBalance } from '../../src/data/account/useBalance';
+import { useAuthUser } from '../../src/data/auth/useAuthUser';
 import useTheme from '../../src/hooks/useTheme';
 
 export default function HomeScreen() {
   const theme = useTheme();
   const { isBalanceVisible, toggleBalanceVisibility } = usePrivacy();
-  const [user, setUser] = useState<User | null>(null);
-  const [balance, setBalance] = useState<string>('0.00');
-  const [accounts, setAccounts] = useState<Account[]>([]);
+
+  const { data: user, refetch: refetchUser } = useAuthUser();
+  const { data: balanceData, refetch: refetchBalance } = useBalance();
+  const { data: accountsData, refetch: refetchAccounts } = useAccounts();
+
   const [refreshing, setRefreshing] = useState(false);
 
-  const fetchData = async () => {
-    try {
-      const userProfile = await AuthService.getUser();
-      setUser(userProfile);
-      const balanceData = await PayService.getBalance();
-      setBalance(balanceData.total_balance);
-      const accountsData = await PayService.getAccounts();
-      setAccounts(accountsData.accounts);
-    } catch (error) {
-      console.error('Failed to fetch home data', error);
-    }
-  };
+  // Derived state
+  const balance = balanceData?.total_balance || '0.00';
+  const accounts = accountsData?.accounts || [];
 
   const onRefresh = async () => {
     setRefreshing(true);
-    await fetchData();
+    await Promise.all([
+      refetchUser(),
+      refetchBalance(),
+      refetchAccounts(),
+    ]);
     setRefreshing(false);
   };
-
-  useEffect(() => {
-    fetchData();
-  }, []);
 
   return (
     <View style={[styles.container, { backgroundColor: theme.colors.white }]}>
@@ -70,7 +63,6 @@ export default function HomeScreen() {
         </View>
       </View>
 
-      {/* Static Bottom Sheet */}
       <View style={[styles.bottomSheet, { backgroundColor: theme.colors.white, borderColor: theme.colors.neutral10 || '#E0E0E0' }]}>
         <View style={styles.actionButtonsContainer}>
           <Button
@@ -89,12 +81,11 @@ export default function HomeScreen() {
           />
         </View>
 
-        {/* Account List */}
         <View style={styles.accountsContainer}>
           {accounts.length > 0 ? (
             <View style={styles.accountsGrid}>
               {accounts.map((account) => (
-                <View key={account.id} style={[styles.accountCard, { borderColor: theme.colors.neutral20 || '#E0E0E0' }]}>
+                <View key={account.id} style={[styles.accountCard, { borderColor: theme.colors.neutral50 || '#E0E0E0' }]}>
                   <View style={styles.accountIcon}>
                     <Ionicons name="wallet-outline" size={24} color={theme.colors.primary} />
                   </View>

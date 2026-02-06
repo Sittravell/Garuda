@@ -2,6 +2,7 @@ import { act, renderHook } from '@testing-library/react-native';
 import { router } from 'expo-router';
 import { AuthService } from '../../api/auth';
 import { useRegister } from '../../hooks/useRegister';
+import { createWrapper } from '../../test-utils/wrapper';
 
 jest.mock('../../api/auth', () => ({
     AuthService: {
@@ -23,7 +24,7 @@ describe('useRegister Hook', () => {
     it('should handle successful registration', async () => {
         (AuthService.register as jest.Mock).mockResolvedValue({ success: true });
 
-        const { result } = renderHook(() => useRegister());
+        const { result } = renderHook(() => useRegister(), { wrapper: createWrapper() });
 
         await act(async () => {
             await result.current.handleRegister('John Doe', '123456');
@@ -35,16 +36,9 @@ describe('useRegister Hook', () => {
     });
 
     it('should handle registration error', async () => {
-        const mockError = {
-            response: {
-                data: {
-                    message: 'Registration failed'
-                }
-            }
-        };
-        (AuthService.register as jest.Mock).mockRejectedValue(mockError);
+        (AuthService.register as jest.Mock).mockRejectedValue(new Error('Registration failed'));
 
-        const { result } = renderHook(() => useRegister());
+        const { result } = renderHook(() => useRegister(), { wrapper: createWrapper() });
 
         await act(async () => {
             await result.current.handleRegister('John Doe', '123456');

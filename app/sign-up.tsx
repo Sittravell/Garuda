@@ -39,7 +39,7 @@ export default function RegisterScreen() {
                         value={value}
                         onBlur={onBlur}
                         onChangeText={onChange}
-                        style={[styles.input, { borderColor: errors.name ? theme.colors.error : (theme.colors.neutral40 || '#ccc') }]}
+                        style={[styles.input, { borderColor: errors.name ? theme.colors.error : (theme.colors.neutral50 || '#ccc') }]}
                     />
                 )}
             />
@@ -54,7 +54,7 @@ export default function RegisterScreen() {
                         value={value}
                         onBlur={onBlur}
                         onChangeText={onChange}
-                        style={[styles.input, { borderColor: errors.phone ? theme.colors.error : (theme.colors.neutral40 || '#ccc') }]}
+                        style={[styles.input, { borderColor: errors.phone ? theme.colors.error : (theme.colors.neutral50 || '#ccc') }]}
                         keyboardType="phone-pad"
                     />
                 )}

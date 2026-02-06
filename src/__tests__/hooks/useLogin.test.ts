@@ -2,6 +2,7 @@ import { act, renderHook } from '@testing-library/react-native';
 import { router } from 'expo-router';
 import { AuthService } from '../../api/auth';
 import { useLogin } from '../../hooks/useLogin';
+import { createWrapper } from '../../test-utils/wrapper';
 
 jest.mock('../../api/auth', () => ({
     AuthService: {
@@ -23,7 +24,7 @@ describe('useLogin Hook', () => {
     it('should handle successful login', async () => {
         (AuthService.login as jest.Mock).mockResolvedValue({ status: 'success' });
 
-        const { result } = renderHook(() => useLogin());
+        const { result } = renderHook(() => useLogin(), { wrapper: createWrapper() });
 
         await act(async () => {
             await result.current.handleLogin('123456');
@@ -35,16 +36,9 @@ describe('useLogin Hook', () => {
     });
 
     it('should handle login error', async () => {
-        const mockError = {
-            response: {
-                data: {
-                    message: 'Login failed'
-                }
-            }
-        };
-        (AuthService.login as jest.Mock).mockRejectedValue(mockError);
+        (AuthService.login as jest.Mock).mockRejectedValue(new Error('Login failed'));
 
-        const { result } = renderHook(() => useLogin());
+        const { result } = renderHook(() => useLogin(), { wrapper: createWrapper() });
 
         await act(async () => {
             await result.current.handleLogin('123456');

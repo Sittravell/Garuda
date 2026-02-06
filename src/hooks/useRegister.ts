@@ -1,23 +1,21 @@
 import { router } from 'expo-router';
-import { useState } from 'react';
-import { AuthService } from '../api/auth';
+import { useRegisterMutation } from '../data/auth/useRegisterMutation';
 
 export function useRegister() {
-    const [loading, setLoading] = useState(false);
-    const [error, setError] = useState<string | null>(null);
+    const mutation = useRegisterMutation();
 
     const handleRegister = async (name: string, phone: string) => {
-        setLoading(true);
-        setError(null);
         try {
-            await AuthService.register({ name, phone });
+            await mutation.mutateAsync({ name, phone });
             router.push({ pathname: '/verify', params: { phone } });
         } catch (e: any) {
-            setError(e.response.data.message || 'Registration failed');
-        } finally {
-            setLoading(false);
+            console.error(e);
         }
     };
 
-    return { loading, error, handleRegister };
+    return {
+        loading: mutation.isPending,
+        error: mutation.error?.message || null,
+        handleRegister
+    };
 }

@@ -2,6 +2,7 @@ import { act, renderHook } from '@testing-library/react-native';
 import { router } from 'expo-router';
 import { AuthService } from '../../api/auth';
 import { useVerify } from '../../hooks/useVerify';
+import { createWrapper } from '../../test-utils/wrapper';
 
 jest.mock('../../api/auth', () => ({
     AuthService: {
@@ -34,7 +35,7 @@ describe('useVerify Hook', () => {
     it('should handle successful verification', async () => {
         (AuthService.verify as jest.Mock).mockResolvedValue({ status: 'success', token: 'valid-token' });
 
-        const { result } = renderHook(() => useVerify());
+        const { result } = renderHook(() => useVerify(), { wrapper: createWrapper() });
 
         await act(async () => {
             await result.current.handleVerify('123456', '654321');
@@ -46,16 +47,9 @@ describe('useVerify Hook', () => {
     });
 
     it('should handle verification error', async () => {
-        const mockError = {
-            response: {
-                data: {
-                    message: 'Invalid code'
-                }
-            }
-        };
-        (AuthService.verify as jest.Mock).mockRejectedValue(mockError);
+        (AuthService.verify as jest.Mock).mockRejectedValue(new Error('Invalid code'));
 
-        const { result } = renderHook(() => useVerify());
+        const { result } = renderHook(() => useVerify(), { wrapper: createWrapper() });
 
         await act(async () => {
             await result.current.handleVerify('123456', 'wrong');
