@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Image, ImageSource } from 'expo-image';
 import React from 'react';
 import { StyleSheet, View, ViewStyle } from 'react-native';
-import useTheme from '../../../hooks/useTheme';
+import { useTheme } from '@hooks';
 import { Typography } from '../Typography/Typography';
 
 interface AvatarProps {

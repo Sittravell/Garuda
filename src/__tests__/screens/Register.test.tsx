@@ -1,8 +1,8 @@
+import { useRegister } from '@hooks';
 import { fireEvent, render, waitFor } from '@testing-library/react-native';
 import { router } from 'expo-router';
 import React from 'react';
 import RegisterScreen from '../../../app/sign-up';
-import { useRegister } from '../../../src/hooks/useRegister';
 
 jest.mock('expo-router', () => {
     const router = {
@@ -16,17 +16,16 @@ jest.mock('expo-router', () => {
     };
 });
 
-jest.mock('../../../src/hooks/useRegister', () => ({
-    useRegister: jest.fn(),
-}));
-
-jest.mock('../../../src/hooks/useTheme', () => ({
-    __esModule: true,
-    default: () => ({
-        colors: { primary: '#000', white: '#fff', error: 'red' },
-        spacing: { md: 10 },
-    }),
-}));
+jest.mock('@hooks', () => {
+    return {
+        ...jest.requireActual('../../../src/hooks'),
+        useRegister: jest.fn(),
+        useTheme: () => ({
+            colors: { primary: '#000', white: '#fff', error: 'red' },
+            spacing: { md: 10 },
+        }),
+    };
+});
 
 describe('Register Screen', () => {
     const mockHandleRegister = jest.fn();

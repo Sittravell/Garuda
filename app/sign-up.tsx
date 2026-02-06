@@ -3,9 +3,9 @@ import { useRouter } from 'expo-router';
 import React from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { ActivityIndicator, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
-import { useRegister } from '../src/hooks/useRegister';
-import useTheme from '../src/hooks/useTheme';
-import { RegisterFormData, registerSchema } from '../src/schemas/registerSchema';
+import { useRegister } from '@hooks';
+import { useTheme } from '@hooks';
+import { RegisterFormData, registerSchema } from '@schemas';
 
 export default function RegisterScreen() {
     const { handleRegister, loading, error: serverError } = useRegister();

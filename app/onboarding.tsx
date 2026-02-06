@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import React, { useState } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import useTheme from '../src/hooks/useTheme';
+import { useTheme } from '@hooks';
 
 export default function OnboardingScreen() {
     const theme = useTheme();

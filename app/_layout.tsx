@@ -1,10 +1,10 @@
 import { Redirect, Stack, useRouter, useSegments } from 'expo-router';
 import { ActivityIndicator, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import { PrivacyProvider } from '../src/context/PrivacyContext';
-import { SessionProvider, useSession } from '../src/ctx';
-import { QueryProvider } from '../src/providers/QueryProvider';
-import ThemeProvider from '../src/theme/ThemeContext';
+import { PrivacyProvider } from '@context';
+import { SessionProvider, useSession } from '@utils';
+import { QueryProvider } from '@providers';
+import { ThemeProvider } from '@theme';
 
 let StorybookUIRoot: React.ComponentType | null = null;
 if (process.env.STORYBOOK_ENABLED === 'true') {

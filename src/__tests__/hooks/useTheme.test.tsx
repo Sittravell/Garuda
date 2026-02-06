@@ -1,6 +1,6 @@
 import { renderHook } from '@testing-library/react-native';
 import React from 'react';
-import useTheme from '../../hooks/useTheme';
+import { useTheme } from '@hooks';
 import ThemeProvider from '../../theme/ThemeContext';
 import theme from '../../theme/theme';
 

@@ -1,8 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import useTheme from '../../../hooks/useTheme';
-import { Avatar } from '../../ui/Avatar/Avatar';
+import { useTheme } from '@hooks';
+import { Avatar } from '../../../ui/Avatar/Avatar';
 
 interface TransactionAvatarProps {
     direction: 'in' | 'out';

@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { StyleSheet, TextInput, TextInputProps, View, ViewStyle } from 'react-native';
-import useTheme from '../../../hooks/useTheme';
+import { useTheme } from '@hooks';
 import { Typography } from '../Typography/Typography';
 
 export interface TextFieldProps extends TextInputProps {

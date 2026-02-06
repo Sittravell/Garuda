@@ -2,12 +2,12 @@ import { Stack, router } from 'expo-router';
 import React from 'react';
 import { Controller } from 'react-hook-form';
 import { StyleSheet, View } from 'react-native';
-import { Button } from '../../src/components/ui/Button/Button';
-import { IconButton } from '../../src/components/ui/IconButton/IconButton';
-import { TextField } from '../../src/components/ui/TextField/TextField';
-import { Typography } from '../../src/components/ui/Typography/Typography';
-import { useCreateAccountForm } from '../../src/hooks/useCreateAccountForm';
-import useTheme from '../../src/hooks/useTheme';
+import { useCreateAccountForm } from '@hooks';
+import { useTheme } from '@hooks';
+import { Button } from '@ui';
+import { IconButton } from '@ui';
+import { TextField } from '@ui';
+import { Typography } from '@ui';
 
 export default function CreateAccountScreen() {
     const theme = useTheme();

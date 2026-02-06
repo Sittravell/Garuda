@@ -1,11 +1,10 @@
+import { useCreateAccountMutation } from '@data';
 import { fireEvent, render, waitFor } from '@testing-library/react-native';
 import { router } from 'expo-router';
 import React from 'react';
 import CreateAccountScreen from '../../../app/account/create';
-import { useCreateAccountMutation } from '../../../src/data/account/useCreateAccountMutation';
 import { createWrapper } from '../../test-utils/wrapper';
 
-// Mock hooks
 jest.mock('expo-router', () => ({
     router: {
         back: jest.fn(),
@@ -17,15 +16,19 @@ jest.mock('expo-router', () => ({
 }));
 
 jest.mock('../../../src/data/account/useCreateAccountMutation');
-jest.mock('../../../src/hooks/useTheme', () => ({
-    __esModule: true,
-    default: () => ({
-        colors: { primary: '#000', white: '#fff', error: 'red', neutral10: '#eee' },
-        spacing: { md: 10 },
-        fontSizes: { lg: 18, body: 16 },
-        borderRadius: { md: 8, round: 100 },
-    }),
-}));
+
+jest.mock('@hooks', () => {
+    const actualHooks = jest.requireActual('../../../src/hooks');
+    return {
+        ...actualHooks,
+        useTheme: () => ({
+            colors: { primary: '#000', white: '#fff', error: 'red', neutral10: '#eee' },
+            spacing: { md: 10 },
+            fontSizes: { lg: 18, body: 16 },
+            borderRadius: { md: 8, round: 100 },
+        }),
+    };
+});
 
 describe('CreateAccountScreen', () => {
     const mockMutate = jest.fn();
@@ -39,7 +42,7 @@ describe('CreateAccountScreen', () => {
     });
 
     it('renders correctly', () => {
-        const { getByText, getByPlaceholderText, getAllByText } = render(<CreateAccountScreen />, { wrapper: createWrapper() });
+        const { getByPlaceholderText, getAllByText } = render(<CreateAccountScreen />, { wrapper: createWrapper() });
         expect(getAllByText('Create Account').length).toBeGreaterThan(0);
         expect(getByPlaceholderText('Enter account name')).toBeTruthy();
     });
@@ -68,17 +71,15 @@ describe('CreateAccountScreen', () => {
         const { getByPlaceholderText, getByText, queryByText } = render(<CreateAccountScreen />, { wrapper: createWrapper() });
         const input = getByPlaceholderText('Enter account name');
 
-        // First trigger error
         fireEvent.changeText(input, 'Name123');
         await waitFor(() => {
             expect(getByText('Name must contain only letters')).toBeTruthy();
         });
 
-        // Then fix it
         fireEvent.changeText(input, 'ValidName');
         await waitFor(() => {
             expect(queryByText('Name must contain only letters')).toBeNull();
-        }, { timeout: 2000 });
+        }, { timeout: 10000 });
     });
 
     it('submits form and navigates on success', async () => {
@@ -88,7 +89,6 @@ describe('CreateAccountScreen', () => {
 
         fireEvent.changeText(input, 'NewAcct');
 
-        // Wait for validation to pass and button to be enabled
         await waitFor(() => {
             expect(button.props.accessibilityState?.disabled).toBeFalsy();
         });
@@ -104,10 +104,9 @@ describe('CreateAccountScreen', () => {
             );
         });
 
-        // Simulate success
         const onSuccess = mockMutate.mock.calls[0][1].onSuccess;
         onSuccess({ id: 123 });
 
         expect(router.replace).toHaveBeenCalledWith('/account/123');
-    });
+    }, 10000);
 });

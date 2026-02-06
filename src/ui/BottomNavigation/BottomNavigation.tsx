@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import useTheme from '../../../hooks/useTheme';
+import { useTheme } from '@hooks';
 
 export function BottomNavigation({ state, descriptors, navigation }: BottomTabBarProps) {
     const theme = useTheme();

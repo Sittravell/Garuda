@@ -16,7 +16,20 @@
     "storybook:android": "cross-env STORYBOOK_ENABLED='true' expo android"
   },
   "jest": {
-    "preset": "jest-expo"
+    "preset": "jest-expo",
+    "moduleNameMapper": {
+      "^@ui$": "<rootDir>/src/ui",
+      "^@hooks$": "<rootDir>/src/hooks",
+      "^@components$": "<rootDir>/src/components",
+      "^@utils$": "<rootDir>/src/utils",
+      "^@api$": "<rootDir>/src/api",
+      "^@context$": "<rootDir>/src/context",
+      "^@data$": "<rootDir>/src/data",
+      "^@schemas$": "<rootDir>/src/schemas",
+      "^@theme$": "<rootDir>/src/theme",
+      "^@providers$": "<rootDir>/src/providers",
+      "^@/(.*)$": "<rootDir>/$1"
+    }
   },
   "dependencies": {
     "@babel/core": "^7.29.0",

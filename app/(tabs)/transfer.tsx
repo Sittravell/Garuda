@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import useTheme from '../../src/hooks/useTheme';
+import { useTheme } from '@hooks';
 
 export default function TransferScreen() {
     const theme = useTheme();

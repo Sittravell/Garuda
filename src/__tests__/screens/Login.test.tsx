@@ -1,8 +1,8 @@
+import { useLogin } from '@hooks';
 import { fireEvent, render, waitFor } from '@testing-library/react-native';
 import { router } from 'expo-router';
 import React from 'react';
 import LoginScreen from '../../../app/sign-in';
-import { useLogin } from '../../../src/hooks/useLogin';
 
 jest.mock('expo-router', () => {
     const router = {
@@ -16,17 +16,16 @@ jest.mock('expo-router', () => {
     };
 });
 
-jest.mock('../../../src/hooks/useLogin', () => ({
-    useLogin: jest.fn(),
-}));
-
-jest.mock('../../../src/hooks/useTheme', () => ({
-    __esModule: true,
-    default: () => ({
-        colors: { primary: '#000', white: '#fff', error: 'red' },
-        spacing: { md: 10 },
-    }),
-}));
+jest.mock('@hooks', () => {
+    return {
+        ...jest.requireActual('../../../src/hooks'),
+        useLogin: jest.fn(),
+        useTheme: () => ({
+            colors: { primary: '#000', white: '#fff', error: 'red' },
+            spacing: { md: 10 },
+        }),
+    };
+});
 
 describe('Login Screen', () => {
     const mockHandleLogin = jest.fn();

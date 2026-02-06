@@ -1,8 +1,8 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { Button } from '../../src/components/ui/Button/Button';
-import { useSession } from '../../src/ctx';
-import useTheme from '../../src/hooks/useTheme';
+import { useSession } from '@utils';
+import { useTheme } from '@hooks';
+import { Button } from '@ui';
 
 export default function MeScreen() {
     const theme = useTheme();

@@ -1,4 +1,4 @@
-import { useSession } from '../ctx';
+import { useSession } from '@utils';
 import { useVerifyMutation } from '../data/auth/useVerifyMutation';
 
 export function useVerify() {

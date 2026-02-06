@@ -3,9 +3,9 @@ import { useRouter } from 'expo-router';
 import React from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { ActivityIndicator, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
-import { useLogin } from '../src/hooks/useLogin';
-import useTheme from '../src/hooks/useTheme';
-import { LoginFormData, loginSchema } from '../src/schemas/loginSchema';
+import { useLogin } from '@hooks';
+import { useTheme } from '@hooks';
+import { LoginFormData, loginSchema } from '@schemas';
 
 export default function LoginScreen() {
     const { handleLogin, loading, error: serverError } = useLogin();

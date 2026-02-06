@@ -21,7 +21,7 @@ jest.mock('expo-router', () => {
 });
 
 const mockSignIn = jest.fn();
-jest.mock('../../ctx', () => ({
+jest.mock('@utils', () => ({
     useSession: () => ({
         signIn: mockSignIn,
     }),

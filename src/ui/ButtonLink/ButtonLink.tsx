@@ -1,6 +1,6 @@
 import React from 'react';
 import { ActivityIndicator, StyleSheet, Text, TouchableOpacity, TouchableOpacityProps, ViewStyle } from 'react-native';
-import useTheme from '../../../hooks/useTheme';
+import { useTheme } from '@hooks';
 
 export type ButtonLinkColor = 'primary' | 'secondary' | 'error' | 'success' | 'info' | 'neutral100';
 

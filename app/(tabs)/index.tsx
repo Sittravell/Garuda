@@ -1,15 +1,11 @@
+import { usePrivacy } from '@context';
+import { useAccounts, useAuthUser, useBalance } from '@data';
 import { Ionicons } from '@expo/vector-icons';
+import { useTheme } from '@hooks';
+import { Button, IconButton, Typography } from '@ui';
 import { router } from 'expo-router';
 import React, { useState } from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
-import { Button } from '../../src/components/ui/Button/Button';
-import { IconButton } from '../../src/components/ui/IconButton/IconButton';
-import { Typography } from '../../src/components/ui/Typography/Typography';
-import { usePrivacy } from '../../src/context/PrivacyContext';
-import { useAccounts } from '../../src/data/account/useAccounts';
-import { useBalance } from '../../src/data/account/useBalance';
-import { useAuthUser } from '../../src/data/auth/useAuthUser';
-import useTheme from '../../src/hooks/useTheme';
 
 export default function HomeScreen() {
   const theme = useTheme();
@@ -21,7 +17,6 @@ export default function HomeScreen() {
 
   const [refreshing, setRefreshing] = useState(false);
 
-  // Derived state
   const balance = balanceData?.total_balance || '0.00';
   const accounts = accountsData?.accounts || [];
 

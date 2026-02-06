@@ -1,12 +1,8 @@
+import { useVerify } from '@hooks';
 import { fireEvent, render, waitFor } from '@testing-library/react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import React from 'react';
 import VerifyScreen from '../../../app/verify';
-import { useVerify } from '../../../src/hooks/useVerify';
-
-jest.mock('../../../src/hooks/useVerify', () => ({
-    useVerify: jest.fn(),
-}));
 
 jest.mock('expo-router', () => {
     const router = {
@@ -18,16 +14,20 @@ jest.mock('expo-router', () => {
         useLocalSearchParams: jest.fn(),
         useRouter: () => router,
         router,
+        Stack: { Screen: () => null },
     };
 });
 
-jest.mock('../../../src/hooks/useTheme', () => ({
-    __esModule: true,
-    default: () => ({
-        colors: { primary: '#000', white: '#fff', error: 'red' },
-        spacing: { md: 10 },
-    }),
-}));
+jest.mock('@hooks', () => {
+    return {
+        ...jest.requireActual('../../../src/hooks'),
+        useVerify: jest.fn(),
+        useTheme: () => ({
+            colors: { primary: '#000', white: '#fff', error: 'red' },
+            spacing: { md: 10 },
+        }),
+    };
+});
 
 describe('Verify Screen', () => {
     const mockHandleVerify = jest.fn();
@@ -53,7 +53,6 @@ describe('Verify Screen', () => {
         const { getAllByPlaceholderText, getByText } = render(<VerifyScreen />);
         const inputs = getAllByPlaceholderText('-');
 
-        // Fill OTP "654321"
         fireEvent.changeText(inputs[0], '6');
         fireEvent.changeText(inputs[1], '5');
         fireEvent.changeText(inputs[2], '4');

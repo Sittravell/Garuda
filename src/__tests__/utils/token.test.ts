@@ -2,7 +2,6 @@ import * as SecureStore from 'expo-secure-store';
 import { Platform } from 'react-native';
 import { getToken, removeToken, setToken } from '../../utils/token';
 
-// Mock SecureStore
 jest.mock('expo-secure-store', () => ({
     getItemAsync: jest.fn(),
     setItemAsync: jest.fn(),
@@ -12,7 +11,7 @@ jest.mock('expo-secure-store', () => ({
 describe('Token Utility (SecureStore)', () => {
     beforeEach(() => {
         jest.clearAllMocks();
-        Platform.OS = 'ios'; // Default to mobile for these tests
+        Platform.OS = 'ios';
     });
 
     it('sets token correctly', async () => {

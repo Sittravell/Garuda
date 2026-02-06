@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, TextProps, TextStyle } from 'react-native';
-import useTheme from '../../../hooks/useTheme';
-import theme from '../../../theme/theme';
+import { useTheme } from '@hooks';
+import theme from '../../theme/theme';
 
 export type TypographyVariant = keyof typeof theme.fontSizes;
 export type TypographyColor = keyof typeof theme.colors;

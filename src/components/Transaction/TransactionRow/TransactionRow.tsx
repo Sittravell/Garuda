@@ -2,8 +2,8 @@ import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Transaction } from '../../../api/types';
 import { usePrivacy } from '../../../context/PrivacyContext';
-import useTheme from '../../../hooks/useTheme';
-import { Typography } from '../../ui/Typography/Typography';
+import { useTheme } from '@hooks';
+import { Typography } from '../../../ui/Typography/Typography';
 import { TransactionAvatar } from '../TransactionAvatar/TransactionAvatar';
 
 interface TransactionRowProps {

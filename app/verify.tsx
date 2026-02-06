@@ -3,10 +3,10 @@ import { router, useLocalSearchParams } from 'expo-router';
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { ActivityIndicator, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
-import { useCodeInput } from '../src/hooks/useCodeInput';
-import useTheme from '../src/hooks/useTheme';
-import { useVerify } from '../src/hooks/useVerify';
-import { VerifyFormData, verifySchema } from '../src/schemas/verifySchema';
+import { useCodeInput } from '@hooks';
+import { useTheme } from '@hooks';
+import { useVerify } from '@hooks';
+import { VerifyFormData, verifySchema } from '@schemas';
 
 export default function VerifyScreen() {
     const { handleVerify, loading, error: serverError } = useVerify();

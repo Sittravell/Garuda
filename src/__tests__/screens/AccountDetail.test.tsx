@@ -1,13 +1,11 @@
+import { usePrivacy } from '@context';
+import { useAccount, useTransactions } from '@data';
 import { render } from '@testing-library/react-native';
 import { useLocalSearchParams } from 'expo-router';
 import React from 'react';
 import AccountDetailScreen from '../../../app/account/[id]';
-import { usePrivacy } from '../../../src/context/PrivacyContext';
-import { useAccount } from '../../../src/data/account/useAccount';
-import { useTransactions } from '../../../src/data/transaction/useTransactions';
 import { createWrapper } from '../../test-utils/wrapper';
 
-// Mock hooks
 jest.mock('expo-router', () => ({
     useLocalSearchParams: jest.fn(),
     router: {
@@ -44,9 +42,8 @@ jest.mock('@shopify/flash-list', () => {
 });
 
 
-jest.mock('../../../src/hooks/useTheme', () => ({
-    __esModule: true,
-    default: () => ({
+jest.mock('@hooks', () => ({
+    useTheme: () => ({
         colors: { primary: '#000', white: '#fff', error: 'red', neutral10: '#eee', neutral50: '#888', success: 'green' },
         spacing: { md: 10 },
         fontSizes: {
@@ -144,7 +141,6 @@ describe('AccountDetailScreen', () => {
 
         const { getByText } = render(<AccountDetailScreen />, { wrapper: createWrapper() });
 
-        // Should display sender_account_name for incoming transaction
         expect(getByText('External Account')).toBeTruthy();
         expect(getByText('+$50.00')).toBeTruthy();
         expect(getByText('Received')).toBeTruthy();

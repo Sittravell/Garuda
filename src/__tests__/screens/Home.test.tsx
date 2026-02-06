@@ -1,19 +1,15 @@
+import { useAccounts, useAuthUser, useBalance } from '@data';
 import { render } from '@testing-library/react-native';
 import React from 'react';
 import HomeScreen from '../../../app/(tabs)/index';
-import { useAccounts } from '../../../src/data/account/useAccounts';
-import { useBalance } from '../../../src/data/account/useBalance';
-import { useAuthUser } from '../../../src/data/auth/useAuthUser';
 import { createWrapper } from '../../test-utils/wrapper';
 
-// Mock the hooks
 jest.mock('../../../src/data/account/useAccounts');
 jest.mock('../../../src/data/auth/useAuthUser');
 jest.mock('../../../src/data/account/useBalance');
 
-jest.mock('../../../src/hooks/useTheme', () => ({
-    __esModule: true,
-    default: () => ({
+jest.mock('@hooks', () => ({
+    useTheme: () => ({
         colors: { primary: '#000', white: '#fff', black: '#000', neutral50: '#888' },
         spacing: { md: 10 },
         fontSizes: {
@@ -31,10 +27,15 @@ jest.mock('../../../src/hooks/useTheme', () => ({
             sm: 4,
         },
     }),
+    usePrivacy: () => ({
+        isBalanceVisible: true,
+        toggleBalanceVisibility: jest.fn(),
+        hideIfPrivacy: (val: any) => val,
+    }),
 }));
 
 const mockSignOut = jest.fn();
-jest.mock('../../../src/ctx', () => ({
+jest.mock('@utils', () => ({
     useSession: () => ({
         signOut: mockSignOut,
         session: 'valid-token',
@@ -44,7 +45,6 @@ jest.mock('../../../src/ctx', () => ({
 describe('Home Screen', () => {
     beforeEach(() => {
         jest.clearAllMocks();
-        // Default mocks
         (useAuthUser as jest.Mock).mockReturnValue({ data: { name: 'Test User' }, refetch: jest.fn() });
         (useBalance as jest.Mock).mockReturnValue({ data: { total_balance: '100.00' }, refetch: jest.fn() });
     });
@@ -65,9 +65,6 @@ describe('Home Screen', () => {
         const { getByText, getAllByText } = render(<HomeScreen />, { wrapper: createWrapper() });
 
         expect(getByText('No accounts found')).toBeTruthy();
-        // "Add Account" might appear twice if we are not careful (button text vs card text?), 
-        // but in empty state only button should be visible.
-        // The button title is "Add Account"
         expect(getByText('Add Account')).toBeTruthy();
     });
 
@@ -82,10 +79,8 @@ describe('Home Screen', () => {
         expect(getByText('Main Account')).toBeTruthy();
         expect(getByText('$50.00')).toBeTruthy();
 
-        // Should NOT show empty state message
         expect(queryByText('No accounts found')).toBeNull();
 
-        // Should show "Add Account" card text
         expect(getByText('Add Account')).toBeTruthy();
     });
 });

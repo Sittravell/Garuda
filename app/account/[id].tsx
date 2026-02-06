@@ -1,16 +1,13 @@
 import { TransactionRow } from '@/src/components/Transaction/TransactionRow/TransactionRow';
+import { Transaction } from '@api';
+import { usePrivacy } from '@context';
+import { useAccount, useTransactions } from '@data';
+import { useTheme } from '@hooks';
 import { FlashList } from '@shopify/flash-list';
+import { Button, IconButton, Typography } from '@ui';
 import { Stack, router, useLocalSearchParams } from 'expo-router';
 import React, { useMemo } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
-import { Transaction } from '../../src/api/types';
-import { Button } from '../../src/components/ui/Button/Button';
-import { IconButton } from '../../src/components/ui/IconButton/IconButton';
-import { Typography } from '../../src/components/ui/Typography/Typography';
-import { usePrivacy } from '../../src/context/PrivacyContext';
-import { useAccount } from '../../src/data/account/useAccount';
-import { useTransactions } from '../../src/data/transaction/useTransactions';
-import useTheme from '../../src/hooks/useTheme';
 
 export default function AccountDetailScreen() {
     const { id } = useLocalSearchParams<{ id: string }>();
@@ -203,7 +200,6 @@ const styles = StyleSheet.create({
         paddingVertical: 24,
         paddingHorizontal: 24,
         alignItems: 'center',
-        // Shadow for bottom sheet look
         shadowColor: "#000",
         shadowOffset: { width: 0, height: -2 },
         shadowOpacity: 0.1,

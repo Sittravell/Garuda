@@ -1,6 +1,6 @@
 import { Tabs } from 'expo-router';
 import React from 'react';
-import { BottomNavigation } from '../../src/components/ui/BottomNavigation/BottomNavigation';
+import { BottomNavigation } from '@ui';
 
 export default function TabLayout() {
     return (

@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { StyleSheet, TouchableOpacity, TouchableOpacityProps, ViewStyle } from 'react-native';
-import useTheme from '../../../hooks/useTheme';
+import { useTheme } from '@hooks';
 
 export interface IconButtonProps extends TouchableOpacityProps {
     icon: keyof typeof Ionicons.glyphMap;

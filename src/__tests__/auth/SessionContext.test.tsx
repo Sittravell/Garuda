@@ -1,6 +1,6 @@
 import { act, renderHook } from '@testing-library/react-native';
 import * as SecureStore from 'expo-secure-store';
-import { SessionProvider, useSession } from '../../ctx';
+import { SessionProvider, useSession } from '@utils';
 
 jest.mock('expo-secure-store', () => ({
     getItemAsync: jest.fn(),

@@ -1,9 +1,9 @@
+import { PayService } from '@api';
+import { useTransactions } from '@data';
 import { renderHook, waitFor } from '@testing-library/react-native';
-import { PayService } from '../../../api/pay';
-import { useTransactions } from '../../../data/transaction/useTransactions';
 import { createWrapper } from '../../../test-utils/wrapper';
 
-jest.mock('../../../api/pay');
+jest.mock('@api');
 
 describe('useTransactions', () => {
     it('fetches transactions successfully', async () => {
@@ -15,8 +15,11 @@ describe('useTransactions', () => {
 
         await waitFor(() => expect(result.current.isSuccess).toBe(true));
 
-        expect(PayService.getTransactions).toHaveBeenCalledWith(params);
-        expect(result.current.data).toEqual(mockResponse);
+        expect(PayService.getTransactions).toHaveBeenCalledWith(expect.objectContaining({ ...params, page: 1 }));
+        expect(result.current.data).toEqual({
+            pages: [mockResponse],
+            pageParams: [1],
+        });
     });
 
     it('fetches transactions with params', async () => {
@@ -28,7 +31,10 @@ describe('useTransactions', () => {
 
         await waitFor(() => expect(result.current.isSuccess).toBe(true));
 
-        expect(PayService.getTransactions).toHaveBeenCalledWith(params);
-        expect(result.current.data).toEqual(mockResponse);
+        expect(PayService.getTransactions).toHaveBeenCalledWith(expect.objectContaining({ ...params, page: 1 }));
+        expect(result.current.data).toEqual({
+            pages: [mockResponse],
+            pageParams: [1],
+        });
     });
 });

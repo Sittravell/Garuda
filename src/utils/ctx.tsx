@@ -1,5 +1,5 @@
 import React, { createContext, PropsWithChildren, useContext, useEffect, useState } from 'react';
-import { getToken, removeToken, setToken } from './utils/token';
+import { getToken, removeToken, setToken } from './token';
 
 type SessionContextType = {
     signIn: (token: string) => void;

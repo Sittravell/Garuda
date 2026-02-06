@@ -1,6 +1,5 @@
+import { GetTransactionsParams, PayService, TransactionsResponse } from '@api';
 import { useInfiniteQuery } from '@tanstack/react-query';
-import { PayService } from '../../api/pay';
-import { GetTransactionsParams, TransactionsResponse } from '../../api/types';
 
 export const TRANSACTIONS_QUERY_KEY = (params: Omit<GetTransactionsParams, 'page'>) => ['transactions', params];
 
