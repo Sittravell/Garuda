@@ -27,6 +27,7 @@ export const PayService = {
 
     getAccounts: async (): Promise<AccountsResponse> => {
         const response = await payClient.get('/accounts');
+        console.log(response);
         return response.data;
     },
 

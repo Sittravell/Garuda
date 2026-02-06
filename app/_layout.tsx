@@ -1,5 +1,7 @@
 import { Redirect, Stack, useRouter, useSegments } from 'expo-router';
 import { ActivityIndicator, View } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { PrivacyProvider } from '../src/context/PrivacyContext';
 import { SessionProvider, useSession } from '../src/ctx';
 import ThemeProvider from '../src/theme/ThemeContext';
 
@@ -28,12 +30,12 @@ function RootLayoutNav() {
     }
 
     if (session && inAuthScreen) {
-        return <Redirect href="/" />;
+        return <Redirect href="/(tabs)" />;
     }
 
     return (
         <Stack screenOptions={{ headerShown: false }}>
-            <Stack.Screen name="index" />
+            <Stack.Screen name="(tabs)" />
             <Stack.Screen name="onboarding" />
             <Stack.Screen name="sign-in" />
             <Stack.Screen name="sign-up" />
@@ -48,10 +50,14 @@ export default function RootLayout() {
     }
 
     return (
-        <ThemeProvider>
-            <SessionProvider>
-                <RootLayoutNav />
-            </SessionProvider>
-        </ThemeProvider>
+        <GestureHandlerRootView style={{ flex: 1 }}>
+            <ThemeProvider>
+                <SessionProvider>
+                    <PrivacyProvider>
+                        <RootLayoutNav />
+                    </PrivacyProvider>
+                </SessionProvider>
+            </ThemeProvider>
+        </GestureHandlerRootView>
     );
 }
